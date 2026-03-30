@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【重要】セキュリティ訓練のお知らせ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "Yu Gothic", sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+      max-width: 640px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* ヘッダー帯 */
+    .header {
+      background: linear-gradient(135deg, #e53935 0%, #b71c1c 100%);
+      padding: 32px 40px 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header::after {
+      content: "";
+      display: block;
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 24px solid transparent;
+      border-right: 24px solid transparent;
+      border-top: 20px solid #b71c1c;
+    }
+
+    .shield-icon {
+      font-size: 56px;
+      display: block;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+    }
+
+    .header h1 {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    .header .subtitle {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    /* 本文 */
+    .body {
+      padding: 52px 40px 36px;
+    }
+
+    .alert-box {
+      background: #fff3f3;
+      border: 2px solid #e53935;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+
+    .alert-box .label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e53935;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .alert-box p {
+      font-size: 1rem;
+      color: #222;
+      line-height: 1.7;
+    }
+
+    .alert-box strong {
+      color: #c62828;
+    }
+
+    /* セクション */
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    .point-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .point-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.92rem;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .point-list li:last-child { border-bottom: none; }
+
+    .point-list li .icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* 統計ボックス */
+    .stats-box {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-top: 24px;
+      display: flex;
+      gap: 0;
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+    }
+
+    .stat-item + .stat-item {
+      border-left: 1px solid #e0e0e0;
+    }
+
+    .stat-item .num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e53935;
+    }
+
+    .stat-item .desc {
+      font-size: 0.72rem;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* アクションボタン */
+    .action-area {
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #1565c0, #0d47a1);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(21, 101, 192, 0.35);
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.88; }
+
+    .note {
+      font-size: 0.78rem;
+      color: #999;
+      margin-top: 14px;
+    }
+
+    /* フッター */
+    .footer {
+      background: #f8f9fa;
+      border-top: 1px solid #eee;
+      padding: 16px 40px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #aaa;
+    }
+
+    /* 送信されたデータなし表示 */
+    #data-result {
+      display: none;
+      background: #fff8e1;
+      border: 1px solid #ffcc02;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #555;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      .header { padding: 28px 24px 24px; }
+      .body { padding: 48px 24px 28px; }
+      .footer { padding: 16px 24px; }
+      .stats-box { flex-direction: column; gap: 12px; }
+      .stat-item + .stat-item { border-left: none; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ヘッダー -->
+  <div class="header">
+    <span class="shield-icon">🛡️</span>
+    <h1>これは標的型メール訓練です</h1>
+    <p class="subtitle">実際の被害は発生していません。安心してください。</p>
+  </div>
+
+  <!-- 本文 -->
+  <div class="body">
+
+    <div class="alert-box">
+      <div class="label">⚠ 訓練結果</div>
+      <p>
+        あなたは<strong>訓練用の標的型メール</strong>のリンクをクリックしました。<br>
+        これはフィッシング攻撃に対するセキュリティ意識向上訓練の一部です。<br>
+        今回のクリックは記録されました。
+      </p>
+    </div>
+
+    <div class="section-title">📌 今回の訓練で確認すべきポイント</div>
+    <ul class="point-list">
+      <li>
+        <span class="icon">🔍</span>
+        <span>送信元メールアドレスを確認しましたか？　差出人が実在の組織でも、ドメインが微妙に異なる場合があります。</span>
+      </li>
+      <li>
+        <span class="icon">🔗</span>
+        <span>リンクの URL を事前に確認しましたか？　マウスオーバーやリンク長押しで実際の遷移先を確認できます。</span>
+      </li>
+      <li>
+        <span class="icon">⚡</span>
+        <span>「緊急」「今すぐ」などの焦りを煽る文言に誘導されませんでしたか？　攻撃者は焦りを利用します。</span>
+      </li>
+      <li>
+        <span class="icon">📞</span>
+        <span>不審なメールは開封前に IT 担当者・上司に相談する習慣をつけましょう。</span>
+      </li>
+    </ul>
+
+    <div class="stats-box">
+      <div class="stat-item">
+        <div class="num" id="js-year">—</div>
+        <div class="desc">標的型メール攻撃の<br>主な被害経路</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">約 9 割</div>
+        <div class="desc">サイバー攻撃の侵入口は<br>メールが起点</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">3 秒</div>
+        <div class="desc">リンクを開く前に<br>立ち止まる習慣を</div>
+      </div>
+    </div>
+
+    <div class="action-area">
+      <a href="https://www.ipa.go.jp/security/anshin/measures/spear_phishing.html"
+         target="_blank" rel="noopener" class="btn-primary">
+        📖 IPA：標的型メール対策を学ぶ
+      </a>
+      <p class="note">※ このリンクは IPA（情報処理推進機構）の公式ページに移動します。</p>
+    </div>
+
+  </div>
+
+  <!-- フッター -->
+  <div class="footer">
+    本訓練は社内セキュリティ向上を目的として実施されています。<br>
+    ご不明な点は IT 担当者 / 情報セキュリティ担当者にお問い合わせください。
+  </div>
+
+</div>
+
+<script>
+  // 統計セルに動的な値を入れる（例示）
+  document.getElementById('js-year').textContent = 'メール';
+</script>
+
+
+<!-- =====================================================
+     GoatCounter アクセス計測（無料・登録不要で試用可）
+     本番運用時: https://www.goatcounter.com でアカウント作成後
+     data-goatcounter の URL を自分のサイトコードに書き換えてください
+     例: https://YOUR-CODE.goatcounter.com/count
+     ===================================================== -->
+<script
+  data-goatcounter="https://YOUR-CODE.goatcounter.com/count"
+  async src="//gc.zgo.at/count.js">
+</script>
+
+</body>
+</html>
